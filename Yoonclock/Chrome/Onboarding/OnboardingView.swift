@@ -28,7 +28,7 @@ struct OnboardingView: View {
         .init(face: .neon, themeID: "miami", title: "Make it yours",
               body: "Every face comes in a set of colour themes. Tap a chip and watch it change."),
         .init(face: .minimal, themeID: "graphite", title: "Turn on Stand Mode",
-              body: "Rotate to landscape and Yoonclock fills the screen and stays awake — a desk clock in seconds."),
+              body: "Rotate to landscape and Butterclock fills the screen and stays awake — a desk clock in seconds."),
     ]
 
     var body: some View {

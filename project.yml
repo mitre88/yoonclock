@@ -27,9 +27,9 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mitre88.yoonclock
-        PRODUCT_NAME: Yoonclock
+        PRODUCT_NAME: Butterclock
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Yoonclock
+        INFOPLIST_KEY_CFBundleDisplayName: Butterclock
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleDefault

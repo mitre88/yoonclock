@@ -1,10 +1,10 @@
-# Yoonclock — App Store Connect metadata
+# Butterclock — App Store Connect metadata
 
 Ready-to-apply values. All copy lives as sibling files in `store/`.
 
 | Field | Value |
 |-------|-------|
-| App name | `Yoonclock` (see note) |
+| App name | `Butterclock` (ASC app id `6794534416`) |
 | Subtitle | `Aesthetic clock faces` |
 | Bundle ID | `com.mitre88.yoonclock` (record id `6X9KTCC2R5`) |
 | SKU | `yoonclock-ios-2026` |

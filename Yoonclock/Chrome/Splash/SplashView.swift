@@ -27,7 +27,7 @@ struct SplashView: View {
                     .rotationEffect(.degrees(markIn ? 0 : -12))
                     .opacity(markIn ? 1 : 0)
 
-                Text("Yoonclock")
+                Text("Butterclock")
                     .font(.system(size: 40, weight: .heavy, design: .rounded))
                     .foregroundStyle(Brand.ink)
                     .opacity(wordIn ? 1 : 0)

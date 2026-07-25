@@ -1,0 +1,147 @@
+2026-07-25 03:25:32 +0000 [MT] Initial pipeline context: <IDEDistributionProcessingPipelineContext: 0x7b0361f600; archive(resolved)="<IDEArchive: 0x7b0392ca10>", distributionTask(resolved)="2", distributionDestination(resolved)="1", distributionMethod(resolved)="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team(resolved)="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	Chain (15, self inclusive):
+	<IDEDistributionProcessingPipelineContext: 0x7b0361f600; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionProcessingPipelineContext: 0x7b0361f900; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdfc00; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdd900; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdd680; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdd400; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdd180; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdcf00; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdcc80; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdca00; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdc780; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdc500; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="<IDEProvisioningBasicTeam: 0x7b03b61880; teamID='8UTGJ9D5B6', teamName='(null)'>">
+	<IDEDistributionContext: 0x7b03bdc280; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="(null)">
+	<IDEDistributionContext: 0x7b03bdc000; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0x7b0539a1f0>", team="(null)">
+	<IDEDistributionContext: 0x101264000; archive = "<IDEArchive: 0x7b0392ca10>", distributionMethod="(null)", team="(null)">
+</IDEDistributionProcessingPipelineContext: 0x7b0361f600>
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionCreateDestRootStep
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionCopyItemStep
+2026-07-25 03:25:32 +0000 [MT] Running /usr/bin/ditto '-V' '/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app' '/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root/Payload/Butterclock.app'
+2026-07-25 03:25:32 +0000  >>> Copying /Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app 
+2026-07-25 03:25:32 +0000  copying file ./_CodeSignature/CodeResources ... 
+2026-07-25 03:25:32 +0000  3003 bytes for ./_CodeSignature/CodeResources
+2026-07-25 03:25:32 +0000  copying file ./AppIcon60x60@2x.png ... 
+2026-07-25 03:25:32 +0000  13212 bytes for ./AppIcon60x60@2x.png
+2026-07-25 03:25:32 +0000  copying file ./Assets.car ... 
+2026-07-25 03:25:32 +0000  1711096 bytes for ./Assets.car
+2026-07-25 03:25:32 +0000  copying file ./AppIcon76x76@2x~ipad.png ... 
+2026-07-25 03:25:32 +0000  18925 bytes for ./AppIcon76x76@2x~ipad.png
+2026-07-25 03:25:32 +0000  copying file ./PrivacyInfo.xcprivacy ... 
+2026-07-25 03:25:32 +0000  694 bytes for ./PrivacyInfo.xcprivacy
+2026-07-25 03:25:32 +0000  copying file ./embedded.mobileprovision ... 
+2026-07-25 03:25:32 +0000  12329 bytes for ./embedded.mobileprovision
+2026-07-25 03:25:32 +0000  copying file ./Info.plist ... 
+2026-07-25 03:25:32 +0000  1387 bytes for ./Info.plist
+2026-07-25 03:25:32 +0000  copying file ./PkgInfo ... 
+2026-07-25 03:25:32 +0000  8 bytes for ./PkgInfo
+2026-07-25 03:25:32 +0000  copying file ./Butterclock ... 
+2026-07-25 03:25:32 +0000  535120 bytes for ./Butterclock
+2026-07-25 03:25:32 +0000 [MT] /usr/bin/ditto exited with 0
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionEmbedProfileStep
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionInfoPlistStep
+2026-07-25 03:25:32 +0000 [MT] Skipping setting DTXcodeBuildDistribution because toolsBuildVersionName was nil.
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionItemRemovalStep
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionAppThinningPlistStep
+2026-07-25 03:25:32 +0000 [MT] Skipping step: IDEDistributionAppThinningPlistStep because it said so
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionSymbolsStep
+2026-07-25 03:25:32 +0000 [MT] Writing /var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Symbols/6368946D-B678-3F50-9F24-85940720C2A9.symbols
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionCopyAppleProvidedContentStep
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionAppThinningStep
+2026-07-25 03:25:32 +0000 [MT] Skipping step: IDEDistributionAppThinningStep because it said so
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionArchThinningStep
+2026-07-25 03:25:32 +0000 [MT] Archs to thin for item /Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app are []
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionODRStep
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionStripXattrsStep
+2026-07-25 03:25:32 +0000 [MT] Skipping stripping extended attributes because the codesign step will strip them.
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionCodesignStep
+2026-07-25 03:25:32 +0000 [MT] Entitlements for <IDEDistributionItem: 0x7b03bc8a20; bundleID='com.mitre88.yoonclock', path='<DVTFilePath:0x7b04f82700:'/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x7b03bc8900; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x7b056e8600; name='Apple Development: Created via API (A7X78RHFU7)', hash='45BCF0D130D7ECEF8453DDD0E53DC1D23A979364', serialNumber='154F68849B5FA3DD38202FC422F38846', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-07-02 01:00:06 +0000''>', entitlements='{
+    "application-identifier" = "8UTGJ9D5B6.com.mitre88.yoonclock";
+    "com.apple.developer.team-identifier" = 8UTGJ9D5B6;
+    "get-task-allow" = 1;
+}', teamID='8UTGJ9D5B6', identifier='com.mitre88.yoonclock', executablePath='<DVTFilePath:0x7b03bc8cc0:'/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app/Butterclock'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "8UTGJ9D5B6.com.mitre88.yoonclock";
+    "beta-reports-active" = 1;
+    "com.apple.developer.team-identifier" = 8UTGJ9D5B6;
+    "get-task-allow" = 0;
+}
+2026-07-25 03:25:32 +0000 [MT] Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-07-25 03:25:32 +0000 [MT] Entitlements for <IDEDistributionItem: 0x7b03bc8a20; bundleID='com.mitre88.yoonclock', path='<DVTFilePath:0x7b04f82700:'/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x7b03bc8900; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x7b056e8300; name='Apple Development: Created via API (A7X78RHFU7)', hash='45BCF0D130D7ECEF8453DDD0E53DC1D23A979364', serialNumber='154F68849B5FA3DD38202FC422F38846', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-07-02 01:00:06 +0000''>', entitlements='{
+    "application-identifier" = "8UTGJ9D5B6.com.mitre88.yoonclock";
+    "com.apple.developer.team-identifier" = 8UTGJ9D5B6;
+    "get-task-allow" = 1;
+}', teamID='8UTGJ9D5B6', identifier='com.mitre88.yoonclock', executablePath='<DVTFilePath:0x7b03bc8cc0:'/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app/Butterclock'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "8UTGJ9D5B6.com.mitre88.yoonclock";
+    "beta-reports-active" = 1;
+    "com.apple.developer.team-identifier" = 8UTGJ9D5B6;
+    "get-task-allow" = 0;
+}
+2026-07-25 03:25:32 +0000 [MT] Writing entitlements for <IDEDistributionItem: 0x7b03bc8a20; bundleID='com.mitre88.yoonclock', path='<DVTFilePath:0x7b04f82700:'/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0x7b03bc8900; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0x7b056e8300; name='Apple Development: Created via API (A7X78RHFU7)', hash='45BCF0D130D7ECEF8453DDD0E53DC1D23A979364', serialNumber='154F68849B5FA3DD38202FC422F38846', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2026-07-02 01:00:06 +0000''>', entitlements='{
+    "application-identifier" = "8UTGJ9D5B6.com.mitre88.yoonclock";
+    "com.apple.developer.team-identifier" = 8UTGJ9D5B6;
+    "get-task-allow" = 1;
+}', teamID='8UTGJ9D5B6', identifier='com.mitre88.yoonclock', executablePath='<DVTFilePath:0x7b03bc8cc0:'/Users/dr.alexmitre/Desktop/Yoonclock/build/Yoonclock.xcarchive/Products/Applications/Butterclock.app/Butterclock'>', hardenedRuntime='0'>'> to: /var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/entitlements~~~pEK5tk
+2026-07-25 03:25:32 +0000 [MT] invoking codesign: <NSConcreteTask: 0x7b05c5f390; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    0953B0B8E436822AC8396FADB0961E19C1A77CCA,
+    "--entitlements",
+    "/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/entitlements~~~pEK5tk",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root/Payload/Butterclock.app"
+)'>
+2026-07-25 03:25:32 +0000 [MT] codesign output: /var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root/Payload/Butterclock.app: replacing existing signature
+/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root/Payload/Butterclock.app: signed app bundle with Mach-O thin (arm64) [com.mitre88.yoonclock]
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionZipODRItemStep
+2026-07-25 03:25:32 +0000 [MT] Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionCreateIPAStep
+2026-07-25 03:25:32 +0000 [MT] Running /usr/bin/rsync '-8aPhhE' '/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Symbols' '--link-dest' '/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz' '/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root'
+2026-07-25 03:25:32 +0000  Symbols/
+._Symbols
+            163 170%    3.05MB/s   00:00:00 (xfer#1, to-check=0/4)
+2026-07-25 03:25:32 +0000  Symbols/6368946D-B678-3F50-9F24-85940720C2A9.symbols
+Symbols/._6368946D-B678-3F50-9F24-85940720C2A9.symbols
+            163   0%  253.47KB/s   00:00:00 (xfer#2, to-check=2/4)
+2026-07-25 03:25:32 +0000 [MT] /usr/bin/rsync exited with 0
+2026-07-25 03:25:32 +0000 [MT] Running /usr/bin/ditto '-V' '-c' '-k' '--norsrc' '/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root' '/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Packages/Butterclock.ipa'
+2026-07-25 03:25:32 +0000  >>> Copying /var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root 
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/_CodeSignature/CodeResources ... 
+2026-07-25 03:25:32 +0000  3003 bytes for ./Payload/Butterclock.app/_CodeSignature/CodeResources
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/AppIcon60x60@2x.png ... 
+2026-07-25 03:25:32 +0000  13212 bytes for ./Payload/Butterclock.app/AppIcon60x60@2x.png
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/Assets.car ... 
+2026-07-25 03:25:32 +0000  1711096 bytes for ./Payload/Butterclock.app/Assets.car
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/AppIcon76x76@2x~ipad.png ... 
+2026-07-25 03:25:32 +0000  18925 bytes for ./Payload/Butterclock.app/AppIcon76x76@2x~ipad.png
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/PrivacyInfo.xcprivacy ... 
+694 bytes for ./Payload/Butterclock.app/PrivacyInfo.xcprivacy
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/embedded.mobileprovision ... 
+2026-07-25 03:25:32 +0000  12164 bytes for ./Payload/Butterclock.app/embedded.mobileprovision
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/Info.plist ... 
+2026-07-25 03:25:32 +0000  1387 bytes for ./Payload/Butterclock.app/Info.plist
+2026-07-25 03:25:32 +0000  copying file ./Payload/Butterclock.app/PkgInfo ... 
+2026-07-25 03:25:32 +0000  8 bytes for ./Payload/Butterclock.app/PkgInfo
+copying file ./Payload/Butterclock.app/Butterclock ... 
+2026-07-25 03:25:32 +0000  535200 bytes for ./Payload/Butterclock.app/Butterclock
+2026-07-25 03:25:32 +0000  copying file ./Symbols/6368946D-B678-3F50-9F24-85940720C2A9.symbols ... 
+2026-07-25 03:25:32 +0000  1243636 bytes for ./Symbols/6368946D-B678-3F50-9F24-85940720C2A9.symbols
+2026-07-25 03:25:32 +0000 [MT] /usr/bin/ditto exited with 0
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionAppStoreInformationStep
+2026-07-25 03:25:32 +0000 [MT] Skipping step: IDEDistributionAppStoreInformationStep because it said so
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionGenerateProcessedDistributionItems
+2026-07-25 03:25:32 +0000 [MT] IDEDistributionItem init <DVTFilePath:0x7b03bc83c0:'/var/folders/7h/29dk1twx11b_wjd3q2krkj0w0000gn/T/XcodeDistPipeline.~~~Nwqooz/Root/Payload/Butterclock.app'>
+2026-07-25 03:25:32 +0000 [MT] Processing step: IDEDistributionCreateManifestStep
+2026-07-25 03:25:32 +0000 [MT] Skipping step: IDEDistributionCreateManifestStep because it said so

@@ -50,7 +50,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Stand Mode")
                 } footer: {
-                    Text("In Stand Mode the display stays awake so Yoonclock works as a desk or nightstand clock. Rotate back to portrait to exit.")
+                    Text("In Stand Mode the display stays awake so Butterclock works as a desk or nightstand clock. Rotate back to portrait to exit.")
                 }
 
                 Section("General") {
@@ -69,7 +69,7 @@ struct SettingsView: View {
                 } header: {
                     Text("About")
                 } footer: {
-                    Text("Yoonclock keeps everything on your device. No accounts, no tracking, no data leaves your iPhone.")
+                    Text("Butterclock keeps everything on your device. No accounts, no tracking, no data leaves your iPhone.")
                 }
             }
             .navigationTitle("Settings")

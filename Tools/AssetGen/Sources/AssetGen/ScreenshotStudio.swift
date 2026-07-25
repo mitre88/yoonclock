@@ -92,7 +92,7 @@ private struct ScreenshotFrame: View {
                     Spacer(minLength: 0)
                     body(size: s)
                     Spacer(minLength: 0)
-                    Text("yoonclock")
+                    Text("butterclock")
                         .font(.system(size: s.width * 0.026, weight: .heavy, design: .monospaced))
                         .tracking(5)
                         .foregroundStyle(scene.ink.opacity(0.35))
@@ -245,7 +245,7 @@ private struct GalleryMock: View {
                     HStack {
                         HStack(spacing: w * 0.02) {
                             IconMark().frame(width: w * 0.085, height: w * 0.085)
-                            Text("Yoonclock").font(.system(size: w * 0.062, weight: .heavy, design: .rounded))
+                            Text("Butterclock").font(.system(size: w * 0.062, weight: .heavy, design: .rounded))
                         }
                         Spacer()
                         Image(systemName: "slider.horizontal.3")

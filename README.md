@@ -1,4 +1,4 @@
-# Yoonclock
+# Butterclock
 
 Aesthetic clock faces for iPhone. A themeable desk / nightstand clock with a gallery of
 hand-crafted retro faces — every numeral drawn from scratch, no fonts, no images.

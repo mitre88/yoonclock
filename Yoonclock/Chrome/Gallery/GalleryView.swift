@@ -47,7 +47,7 @@ struct GalleryView: View {
         HStack {
             HStack(spacing: 8) {
                 MarkView().frame(width: 30, height: 30)
-                Text("Yoonclock")
+                Text("Butterclock")
                     .font(.system(size: 22, weight: .heavy, design: .rounded))
             }
             Spacer()
