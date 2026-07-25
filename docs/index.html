@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoonclock — Aesthetic clock faces</title>
+<meta name="description" content="Turn your iPhone into a beautiful retro clock. Nine hand-crafted faces, colour themes, and Stand Mode.">
+<style>
+  :root { --butter:#F5E14B; --ink:#151515; --paper:#F7F5EF; --muted:#5b5b52; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;
+         color:var(--ink); background:var(--paper); line-height:1.6; }
+  header { background:linear-gradient(135deg,var(--butter),#FBBF3A); padding:64px 24px 56px; text-align:center; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 24px; }
+  .chip { width:76px; height:76px; border-radius:20px; background:var(--ink); color:var(--butter);
+          display:grid; place-items:center; font-size:40px; margin:0 auto 18px;
+          box-shadow:0 10px 30px rgba(0,0,0,.18); }
+  h1 { font-size:46px; margin:8px 0 6px; letter-spacing:-1px; }
+  .tag { font-size:19px; font-weight:600; color:#3a3a30; }
+  main { padding:52px 0 40px; }
+  .faces { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin:8px 0 40px; }
+  .face { background:#fff; border:1px solid #e7e3d5; border-radius:16px; padding:16px; }
+  .face b { display:block; font-size:16px; }
+  .face span { color:var(--muted); font-size:13px; }
+  h2 { font-size:24px; margin:36px 0 10px; }
+  details { background:#fff; border:1px solid #e7e3d5; border-radius:14px; padding:6px 18px; margin:10px 0; }
+  summary { font-weight:700; cursor:pointer; padding:12px 0; }
+  details p { margin:0 0 14px; color:#2c2c26; }
+  a { color:#9a7a00; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:36px 0 60px; border-top:1px solid #e7e3d5; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="chip">◷</div>
+  <h1>Yoonclock</h1>
+  <div class="tag">Aesthetic clock faces for your iPhone.</div>
+</div></header>
+
+<main class="wrap">
+  <p>Yoonclock turns your iPhone into a beautiful clock. Browse a gallery of hand-crafted retro
+  faces, pick the one you love, choose your colours, and rotate into Stand Mode for an instant
+  desk or nightstand clock that stays awake.</p>
+
+  <div class="faces">
+    <div class="face"><b>Butter</b><span>Extruded pixels</span></div>
+    <div class="face"><b>Arcade</b><span>Voxel cubes</span></div>
+    <div class="face"><b>Terminal</b><span>Phosphor CRT</span></div>
+    <div class="face"><b>LCD</b><span>Liquid-crystal</span></div>
+    <div class="face"><b>Bedside</b><span>Red LED</span></div>
+    <div class="face"><b>Neon</b><span>Glass tubes</span></div>
+    <div class="face"><b>Minimal</b><span>Hairline</span></div>
+    <div class="face"><b>Flip</b><span>Split-flap</span></div>
+    <div class="face"><b>Varsity</b><span>Stadium slab</span></div>
+  </div>
+
+  <h2>Support &amp; FAQ</h2>
+  <details><summary>How do I use Stand Mode?</summary>
+    <p>Rotate your iPhone to landscape. The selected face fills the screen and the display stays
+    awake. Tap once for a brightness slider and to switch faces. Rotate back to portrait to exit.</p></details>
+  <details><summary>Does it work at night?</summary>
+    <p>Yes. Turn on Auto-Dim in Settings and Yoonclock gently lowers the brightness after dark —
+    ideal on a nightstand. You can also set the brightness manually.</p></details>
+  <details><summary>Can I change the colours?</summary>
+    <p>Every face has its own set of colour themes. Tap a chip under the face to switch instantly.</p></details>
+  <details><summary>12 or 24-hour time?</summary>
+    <p>Both. Open Settings to switch, and to toggle seconds, date, the small label and the
+    leading zero on the hour.</p></details>
+  <details><summary>Do you collect any data?</summary>
+    <p>No. Yoonclock works entirely offline and collects nothing. See the
+    <a href="./privacy.html">Privacy Policy</a>.</p></details>
+
+  <p style="margin-top:32px">Need help? Open an issue on
+  <a href="https://github.com/mitre88/yoonclock">GitHub</a>.</p>
+</main>
+
+<footer>© 2026 Yoonclock · <a href="./privacy.html">Privacy Policy</a></footer>
+</body>
+</html>

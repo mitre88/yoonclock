@@ -127,11 +127,3 @@ struct PageDots: View {
     }
 }
 
-extension Color {
-    /// Rough perceptual lightness to choose contrasting ink.
-    var isLight: Bool {
-        let c = resolvedComponents()
-        let l = 0.299 * c.0 + 0.587 * c.1 + 0.114 * c.2
-        return l > 0.6
-    }
-}

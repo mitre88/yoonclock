@@ -32,6 +32,15 @@ extension Color {
     }
 }
 
+extension Color {
+    /// Rough perceptual lightness — used to pick contrasting ink on any theme.
+    var isLight: Bool {
+        let c = resolvedComponents()
+        let l = 0.299 * c.0 + 0.587 * c.1 + 0.114 * c.2
+        return l > 0.6
+    }
+}
+
 /// The house palette. The mark is a butter-yellow chip with an ink-black glyph —
 /// the same DNA the pixel face is built on.
 enum Brand {
