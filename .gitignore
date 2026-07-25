@@ -1,0 +1,14 @@
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+DerivedData/
+.build/
+build/
+dist/*.ipa
+dist/*.app
+dist/*.xcarchive
+*.dSYM.zip
+*.dSYM
+.swiftpm/
+Yoonclock.xcodeproj/
