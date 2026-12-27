@@ -2,7 +2,7 @@
 #
 # finish-submission.sh <APP_ID>
 #
-# Completes the App Store submission once the app RECORD exists (see docs/SUBMISSION.md,
+# Completes the App Store submission once the app RECORD exists (see store/SUBMISSION.md,
 # Step 0 — the only step that needs Apple ID auth). Everything here uses the asc CLI /
 # altool with the API key already configured (profile "DrAlex").
 #
