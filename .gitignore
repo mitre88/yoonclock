@@ -5,9 +5,8 @@ xcuserdata/
 DerivedData/
 .build/
 build/
-# dist ipa kept as deliverable
-dist/*.app
-dist/*.xcarchive
+# signed builds stay local
+dist/
 *.dSYM.zip
 *.dSYM
 .swiftpm/

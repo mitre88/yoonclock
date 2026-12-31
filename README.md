@@ -50,7 +50,7 @@ xcodebuild build -project Yoonclock.xcodeproj -scheme Yoonclock \
 
 ## Submit
 
-The signed IPA is in `dist/`. See **[store/SUBMISSION.md](store/SUBMISSION.md)** — one manual
+Signed builds are exported locally to `dist/`, which is not tracked. See **[store/SUBMISSION.md](store/SUBMISSION.md)** — one manual
 prerequisite (create the app record), then `./finish-submission.sh <APP_ID>`.
 
 - Bundle ID: `com.mitre88.yoonclock`
