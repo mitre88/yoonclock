@@ -20,6 +20,8 @@ struct OnboardingView: View {
         let themeID: String
         let title: String
         let body: String
+        /// iPhone Duo opens Stand Mode with a button when unfolded, not by turning it.
+        var foldBody: String? = nil
     }
 
     private let pages: [Page] = [
@@ -28,7 +30,8 @@ struct OnboardingView: View {
         .init(face: .neon, themeID: "miami", title: "Make it yours",
               body: "Every face comes in a set of colour themes. Tap a chip and watch it change."),
         .init(face: .minimal, themeID: "graphite", title: "Turn on Stand Mode",
-              body: "Rotate to landscape and Butterclock fills the screen and stays awake — a desk clock in seconds."),
+              body: "Rotate to landscape and Butterclock fills the screen and stays awake — a desk clock in seconds.",
+              foldBody: "Tap Stand Mode and Butterclock fills the screen and stays awake — a desk clock in seconds."),
     ]
 
     var body: some View {
@@ -40,11 +43,12 @@ struct OnboardingView: View {
             GeometryReader { geo in
                 if let fold = geo.fold, fold.splits {
                     FoldSplit(fold: fold) {
-                        pager { facePreview(for: $0) }
+                        // Leaves room for the shadow, which the pager would cut off.
+                        pager { facePreview(for: $0).padding(.vertical, 40) }
                     } second: {
                         VStack(spacing: 0) {
                             Spacer()
-                            copy(for: pages[page])
+                            copy(for: pages[page], hasFold: true)
                             Spacer()
                             controls
                         }
@@ -55,7 +59,7 @@ struct OnboardingView: View {
                             VStack(spacing: 34) {
                                 Spacer(minLength: 20)
                                 facePreview(for: p)
-                                copy(for: p)
+                                copy(for: p, hasFold: geo.fold != nil)
                                 Spacer()
                             }
                         }
@@ -86,12 +90,12 @@ struct OnboardingView: View {
             .padding(.horizontal, 28)
     }
 
-    private func copy(for p: Page) -> some View {
+    private func copy(for p: Page, hasFold: Bool) -> some View {
         VStack(spacing: 12) {
             Text(p.title)
                 .font(.system(size: 27, weight: .heavy, design: .rounded))
                 .multilineTextAlignment(.center)
-            Text(p.body)
+            Text(hasFold ? p.foldBody ?? p.body : p.body)
                 .font(.system(size: 16, weight: .medium))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)

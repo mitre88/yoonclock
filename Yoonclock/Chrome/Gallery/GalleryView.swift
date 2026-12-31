@@ -29,11 +29,7 @@ struct GalleryView: View {
                         header
                         Spacer(minLength: 0)
                         caption
-                        paneLabel("Faces")
-                        faceGrid
-                        paneLabel("Colours")
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 66), spacing: 10)], spacing: 10) { themeChips }
-                            .frame(maxWidth: 300)
+                        choices(for: fold)
                         Spacer(minLength: 0)
                         standControl
                     }
@@ -155,6 +151,25 @@ struct GalleryView: View {
             .padding(.vertical, 12)
         }
         .glassGroup()
+    }
+
+    /// Side by side in the wide, short pane under a horizontal fold; stacked beside a vertical one.
+    private func choices(for fold: Fold) -> some View {
+        let layout = fold.isVertical
+            ? AnyLayout(VStackLayout(spacing: 0))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 28))
+        return layout {
+            VStack(spacing: 0) {
+                paneLabel("Faces")
+                faceGrid
+            }
+            VStack(spacing: 0) {
+                paneLabel("Colours")
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 66), spacing: 10)], spacing: 10) { themeChips }
+                    .frame(maxWidth: 300)
+            }
+        }
+        .padding(.horizontal, 20)
     }
 
     /// Every face at a glance, only where a second pane has room for it.
