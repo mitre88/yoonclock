@@ -23,7 +23,10 @@ final class ClockStore {
     @ObservationIgnored private var hydrating = false
     @ObservationIgnored private let key = "yoonclock.state.v1"
 
-    init() { hydrate() }
+    init() {
+        hydrate()
+        applyScreenshotConfigurationIfNeeded()
+    }
 
     // MARK: Derived
 
@@ -84,5 +87,20 @@ final class ClockStore {
         nightAutoDim = snap.nightAutoDim
         standDim = snap.standDim
         hapticsEnabled = snap.hapticsEnabled
+    }
+
+    private func applyScreenshotConfigurationIfNeeded() {
+#if DEBUG
+        guard let screenshot = ScreenshotMode.configuration else { return }
+        hydrating = true
+        selectedFaceID = screenshot.face.rawValue
+        themeByFace[screenshot.face.id] = screenshot.themeID
+        config = screenshot.clockConfig
+        didOnboard = true
+        nightAutoDim = false
+        standDim = 0
+        hapticsEnabled = false
+        hydrating = false
+#endif
     }
 }

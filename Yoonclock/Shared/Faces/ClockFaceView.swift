@@ -143,7 +143,9 @@ struct ClockFaceView: View {
         f.dateFormat = "EEE d MMM"
         var comps = DateComponents()
         comps.hour = time.hour; comps.minute = time.minute
-        let now = Calendar.current.date(bySettingHour: time.hour, minute: time.minute, second: 0, of: Date()) ?? Date()
+        let referenceDate = ScreenshotMode.fixedDate ?? Date()
+        let now = Calendar.current.date(bySettingHour: time.hour, minute: time.minute, second: 0,
+                                        of: referenceDate) ?? referenceDate
         return f.string(from: now).uppercased()
     }
 
