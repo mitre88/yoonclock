@@ -52,6 +52,13 @@ enum ScreenshotMode {
                 clockConfig: ClockConfig(showLabel: true),
                 presentsSettings: false
             )
+        case "stand":
+            return Configuration(
+                face: .flip,
+                themeID: "cream",
+                clockConfig: ClockConfig(showDate: true, showLabel: false),
+                presentsSettings: false
+            )
         case "flip-gallery":
             return Configuration(
                 face: .flip,

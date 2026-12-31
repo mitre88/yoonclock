@@ -50,7 +50,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Stand Mode")
                 } footer: {
-                    Text("In Stand Mode the display stays awake so Butterclock works as a desk or nightstand clock. Rotate back to portrait to exit.")
+                    Text("In Stand Mode the display stays awake so Butterclock works as a desk or nightstand clock. Rotate back to portrait to exit. On an open iPhone Duo, tap the clock and choose Exit.")
                 }
 
                 Section("General") {
