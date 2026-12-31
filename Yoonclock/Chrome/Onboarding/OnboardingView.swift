@@ -37,58 +37,89 @@ struct OnboardingView: View {
                 .ignoresSafeArea()
                 .animation(.smooth(duration: 0.5), value: page)
 
-            VStack(spacing: 0) {
-                TabView(selection: $page) {
-                    ForEach(Array(pages.enumerated()), id: \.offset) { idx, p in
-                        VStack(spacing: 34) {
-                            Spacer(minLength: 20)
-                            ClockFaceView(face: p.face, theme: p.face.theme(id: p.themeID),
-                                          time: .showcase, config: ClockConfig(showLabel: true))
-                                .aspectRatio(1.55, contentMode: .fit)
-                                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
-                                    .strokeBorder(.white.opacity(0.12), lineWidth: 1))
-                                .shadow(color: .black.opacity(0.25), radius: 24, y: 12)
-                                .padding(.horizontal, 28)
-                            VStack(spacing: 12) {
-                                Text(p.title)
-                                    .font(.system(size: 27, weight: .heavy, design: .rounded))
-                                    .multilineTextAlignment(.center)
-                                Text(p.body)
-                                    .font(.system(size: 16, weight: .medium))
-                                    .multilineTextAlignment(.center)
-                                    .foregroundStyle(.secondary)
-                                    .padding(.horizontal, 34)
-                            }
-                            .foregroundStyle(contrastInk(for: p.face, id: p.themeID))
+            GeometryReader { geo in
+                if let fold = geo.fold, fold.splits {
+                    FoldSplit(fold: fold) {
+                        pager { facePreview(for: $0) }
+                    } second: {
+                        VStack(spacing: 0) {
                             Spacer()
+                            copy(for: pages[page])
+                            Spacer()
+                            controls
                         }
-                        .tag(idx)
+                    }
+                } else {
+                    VStack(spacing: 0) {
+                        pager { p in
+                            VStack(spacing: 34) {
+                                Spacer(minLength: 20)
+                                facePreview(for: p)
+                                copy(for: p)
+                                Spacer()
+                            }
+                        }
+                        controls
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
-
-                PageDots(count: pages.count, index: page)
-                    .padding(.bottom, 20)
-
-                Button(action: advance) {
-                    Text(page == pages.count - 1 ? "Get Started" : "Continue")
-                        .font(.system(size: 17, weight: .bold))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 54)
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(Brand.paper)
-                .background(Brand.ink, in: Capsule())
-                .padding(.horizontal, 28)
-                .padding(.bottom, 16)
-
-                Button("Skip", action: finish)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 12)
             }
         }
+    }
+
+    private func pager<Content: View>(@ViewBuilder _ content: @escaping (Page) -> Content) -> some View {
+        TabView(selection: $page) {
+            ForEach(Array(pages.enumerated()), id: \.offset) { idx, p in
+                content(p).tag(idx)
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: .never))
+    }
+
+    private func facePreview(for p: Page) -> some View {
+        ClockFaceView(face: p.face, theme: p.face.theme(id: p.themeID),
+                      time: .showcase, config: ClockConfig(showLabel: true))
+            .aspectRatio(1.55, contentMode: .fit)
+            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .strokeBorder(.white.opacity(0.12), lineWidth: 1))
+            .shadow(color: .black.opacity(0.25), radius: 24, y: 12)
+            .padding(.horizontal, 28)
+    }
+
+    private func copy(for p: Page) -> some View {
+        VStack(spacing: 12) {
+            Text(p.title)
+                .font(.system(size: 27, weight: .heavy, design: .rounded))
+                .multilineTextAlignment(.center)
+            Text(p.body)
+                .font(.system(size: 16, weight: .medium))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 34)
+        }
+        .foregroundStyle(contrastInk(for: p.face, id: p.themeID))
+    }
+
+    @ViewBuilder private var controls: some View {
+        PageDots(count: pages.count, index: page)
+            .padding(.bottom, 20)
+
+        Button(action: advance) {
+            Text(page == pages.count - 1 ? "Get Started" : "Continue")
+                .font(.system(size: 17, weight: .bold))
+                .frame(maxWidth: .infinity)
+                .frame(height: 54)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Brand.paper)
+        .background(Brand.ink, in: Capsule())
+        .padding(.horizontal, 28)
+        .padding(.bottom, 16)
+
+        Button("Skip", action: finish)
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(.secondary)
+            .padding(.bottom, 12)
     }
 
     private func contrastInk(for face: ClockFace, id: String) -> Color {

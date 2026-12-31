@@ -11,6 +11,8 @@ import SwiftUI
 struct ThemeChip: View {
     let face: ClockFace
     let theme: FaceTheme
+    /// The theme's name unless the chip stands for a whole face.
+    var title: String? = nil
     let isSelected: Bool
     var action: () -> Void
 
@@ -26,7 +28,7 @@ struct ThemeChip: View {
                                       lineWidth: isSelected ? 3 : 1)
                 )
                 .overlay(alignment: .bottom) {
-                    Text(theme.name.uppercased())
+                    Text((title ?? theme.name).uppercased())
                         .font(.system(size: 8, weight: .bold, design: .rounded))
                         .tracking(0.5)
                         .foregroundStyle(theme.digit)
@@ -39,7 +41,7 @@ struct ThemeChip: View {
         }
         .buttonStyle(.plain)
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
-        .accessibilityLabel(Text("\(theme.name) theme"))
+        .accessibilityLabel(Text(title.map { "\($0) face" } ?? "\(theme.name) theme"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

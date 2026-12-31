@@ -3,6 +3,7 @@
 //  Yoonclock
 //
 //  Portrait home: browse the face gallery, switch themes, jump to Stand Mode.
+//  On an unfolded iPhone Duo the clock and its choices sit side by side.
 //
 
 import SwiftUI
@@ -11,18 +12,40 @@ struct GalleryView: View {
     @Environment(ClockStore.self) private var store
     @State private var showSettings = false
 
+    var fold: Fold? = nil
+    var onStand: (() -> Void)? = nil
+
     private var faces: [ClockFace] { ClockFace.allCases }
 
     var body: some View {
         @Bindable var store = store
         ZStack {
             backdrop
-            VStack(spacing: 0) {
-                header
-                carousel
-                caption
-                themeTray
-                footerHint
+            if let fold, fold.splits {
+                FoldSplit(fold: fold) {
+                    carousel
+                } second: {
+                    VStack(spacing: 0) {
+                        header
+                        Spacer(minLength: 0)
+                        caption
+                        paneLabel("Faces")
+                        faceGrid
+                        paneLabel("Colours")
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 66), spacing: 10)], spacing: 10) { themeChips }
+                            .frame(maxWidth: 300)
+                        Spacer(minLength: 0)
+                        standControl
+                    }
+                }
+            } else {
+                VStack(spacing: 0) {
+                    header
+                    carousel
+                    caption
+                    themeTray
+                    standControl
+                }
             }
         }
         .sheet(isPresented: $showSettings) {
@@ -111,29 +134,69 @@ struct GalleryView: View {
         .padding(.top, 2)
     }
 
-    private var themeTray: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 12) {
-                ForEach(store.selectedFace.themes) { theme in
-                    ThemeChip(face: store.selectedFace, theme: theme,
-                              isSelected: store.currentTheme.id == theme.id) {
-                        Haptics.tap()
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                            store.selectTheme(theme, for: store.selectedFace)
-                        }
-                    }
+    private var themeChips: some View {
+        ForEach(store.selectedFace.themes) { theme in
+            ThemeChip(face: store.selectedFace, theme: theme,
+                      isSelected: store.currentTheme.id == theme.id) {
+                Haptics.tap()
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
+                    store.selectTheme(theme, for: store.selectedFace)
                 }
             }
+        }
+    }
+
+    private var themeTray: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 12) { themeChips }
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
         }
         .glassGroup()
     }
 
-    private var footerHint: some View {
-        Label("Rotate for Stand Mode", systemImage: "rotate.right")
+    /// Every face at a glance, only where a second pane has room for it.
+    private var faceGrid: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+            ForEach(faces) { face in
+                ThemeChip(face: face, theme: store.theme(for: face), title: face.name,
+                          isSelected: store.selectedFace == face) {
+                    Haptics.selection()
+                    withAnimation(.smooth(duration: 0.35)) { store.selectFace(face) }
+                }
+            }
+        }
+        .frame(maxWidth: 300)
+    }
+
+    private func paneLabel(_ title: String) -> some View {
+        Text(title)
             .font(.system(size: 13, weight: .semibold, design: .rounded))
             .foregroundStyle(.secondary)
+            .frame(maxWidth: 300, alignment: .leading)
+            .padding(.top, 18)
+            .padding(.bottom, 8)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    @ViewBuilder private var standControl: some View {
+        if let onStand {
+            Button {
+                Haptics.tap(); onStand()
+            } label: {
+                Label("Stand Mode", systemImage: "arrow.up.left.and.arrow.down.right")
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .padding(.horizontal, 22)
+                    .frame(minHeight: 48)
+                    .glassChrome()
+            }
+            .buttonStyle(.plain)
             .padding(.bottom, 14)
+        } else {
+            Label("Rotate for Stand Mode", systemImage: "rotate.right")
+                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                .foregroundStyle(.secondary)
+                .padding(.bottom, 14)
+        }
     }
 }

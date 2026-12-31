@@ -12,6 +12,10 @@ struct StandModeView: View {
     @Environment(ClockStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
 
+    /// Set on an unfolded iPhone Duo, where rotating doesn't leave Stand Mode.
+    var fold: Fold? = nil
+    var onExit: (() -> Void)? = nil
+
     @State private var controlsShown = false
     @State private var hideTask: Task<Void, Never>?
 
@@ -22,11 +26,12 @@ struct StandModeView: View {
         ZStack {
             store.currentTheme.solidBackground.ignoresSafeArea()
 
-            LiveFaceView(face: store.selectedFace, theme: store.currentTheme,
-                         config: store.config)
-                .ignoresSafeArea()
-                .id(store.selectedFaceID)
-                .transition(.opacity.combined(with: .scale(scale: 0.97)))
+            if let fold, fold.isActive {
+                // Half folded, the clock stands on one side and never bends.
+                FoldSplit(fold: fold) { clock } second: { Color.clear }
+            } else {
+                clock.ignoresSafeArea()
+            }
 
             // Night / manual dim veil
             Color.black.opacity(effectiveDim).ignoresSafeArea().allowsHitTesting(false)
@@ -44,11 +49,22 @@ struct StandModeView: View {
                     }
                 }
         )
-        .onAppear { setAwake(true) }
+        .onAppear {
+            setAwake(true)
+            // Shows the way out once, because rotating won't do it here.
+            if onExit != nil { toggleControls() }
+        }
         .onDisappear { setAwake(false) }
         .onChange(of: scenePhase) { _, phase in setAwake(phase == .active) }
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
+    }
+
+    private var clock: some View {
+        LiveFaceView(face: store.selectedFace, theme: store.currentTheme,
+                     config: store.config)
+            .id(store.selectedFaceID)
+            .transition(.opacity.combined(with: .scale(scale: 0.97)))
     }
 
     // MARK: Controls
@@ -57,15 +73,31 @@ struct StandModeView: View {
         @Bindable var store = store
         return VStack {
             HStack {
+                // Off the date, which shares the corner on the taller Duo screen.
+                if onExit != nil { Spacer() }
                 Text(store.selectedFace.name)
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     .glassChrome()
                 Spacer()
-                Label("Rotate to exit", systemImage: "rotate.left")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .glassChrome()
+                if let onExit {
+                    Button {
+                        Haptics.tap(); onExit()
+                    } label: {
+                        Label("Exit", systemImage: "xmark")
+                            .font(.system(size: 15, weight: .semibold, design: .rounded))
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 44)
+                            .glassChrome()
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Exit Stand Mode")
+                } else {
+                    Label("Rotate to exit", systemImage: "rotate.left")
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .padding(.horizontal, 14).padding(.vertical, 8)
+                        .glassChrome()
+                }
             }
             Spacer()
             HStack(spacing: 16) {
@@ -85,8 +117,15 @@ struct StandModeView: View {
             .foregroundStyle(.primary)
         }
         .padding(22)
+        .padding(.leading, controlsInset)
         .transition(.opacity)
         .foregroundStyle(.primary)
+    }
+
+    /// Half folded like a book, the controls go beside the clock, clear of the fold.
+    private var controlsInset: CGFloat {
+        guard let fold, fold.isActive, fold.isVertical else { return 0 }
+        return fold.first + fold.gap
     }
 
     private func circleButton(_ system: String, _ action: @escaping () -> Void) -> some View {

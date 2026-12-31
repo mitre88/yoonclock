@@ -44,10 +44,22 @@ struct RootView: View {
 }
 
 /// Portrait ↔ landscape switch. Landscape (wider than tall) is Stand Mode.
+/// Unfolded, iPhone Duo is usually wider than tall, so there Stand Mode is a
+/// choice: rotating would leave the gallery and its settings out of reach.
 struct MainSurface: View {
+    @State private var isStanding = ScreenshotMode.state == "stand"
+
     var body: some View {
         GeometryReader { geo in
-            if geo.size.width > geo.size.height {
+            if let fold = geo.fold {
+                if isStanding {
+                    StandModeView(fold: fold) { isStanding = false }
+                        .transition(.opacity)
+                } else {
+                    GalleryView(fold: fold) { isStanding = true }
+                        .transition(.opacity)
+                }
+            } else if geo.size.width > geo.size.height {
                 StandModeView()
                     .transition(.opacity)
             } else {
@@ -55,6 +67,6 @@ struct MainSurface: View {
                     .transition(.opacity)
             }
         }
-        .animation(.smooth(duration: 0.35), value: 0) // stable container
+        .animation(.smooth(duration: 0.35), value: isStanding)
     }
 }
