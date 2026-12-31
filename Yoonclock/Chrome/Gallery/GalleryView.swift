@@ -111,9 +111,11 @@ struct GalleryView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .strokeBorder(.white.opacity(0.14), lineWidth: 1))
-                    .shadow(color: .black.opacity(0.28), radius: 26, y: 14)
+                    // The pager clips to its page, so the shadow has to fade out inside this padding.
+                    .shadow(color: .black.opacity(0.26), radius: 11, y: 6)
                     .padding(.horizontal, 26)
-                    .padding(.vertical, 10)
+                    .padding(.top, 10)
+                    .padding(.bottom, 28)
                     .tag(face.rawValue)
             }
         }
