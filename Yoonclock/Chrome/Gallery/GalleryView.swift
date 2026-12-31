@@ -10,7 +10,7 @@ import SwiftUI
 
 struct GalleryView: View {
     @Environment(ClockStore.self) private var store
-    @State private var showSettings = false
+    @Binding var showSettings: Bool
 
     var fold: Fold? = nil
     var onStand: (() -> Void)? = nil
@@ -43,16 +43,6 @@ struct GalleryView: View {
                     standControl
                 }
             }
-        }
-        .sheet(isPresented: $showSettings) {
-            SettingsView().presentationDragIndicator(.visible)
-        }
-        .onAppear {
-#if DEBUG
-            if ScreenshotMode.configuration?.presentsSettings == true {
-                showSettings = true
-            }
-#endif
         }
     }
 

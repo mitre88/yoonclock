@@ -16,6 +16,9 @@ struct ClockFaceView: View {
     /// When set (e.g. a tiny chip) draw exactly these glyphs and hide chrome.
     var overrideGlyphs: [ClockGlyph]? = nil
     var showChrome: Bool = true
+    /// Off when the enclosing view already paints the background edge to edge.
+    /// Also drops the textures, whose edges would show against it.
+    var showBackground: Bool = true
 
     private var glyphs: [ClockGlyph] {
         if let overrideGlyphs { return overrideGlyphs }
@@ -26,15 +29,17 @@ struct ClockFaceView: View {
         GeometryReader { geo in
             let s = geo.size
             ZStack {
-                theme.backgroundGradient.ignoresSafeArea()
-                backgroundTexture(size: s)
+                if showBackground {
+                    theme.backgroundGradient.ignoresSafeArea()
+                    backgroundTexture(size: s)
+                }
 
                 numerals
                     .padding(.horizontal, s.width * 0.06)
                     .padding(.top, s.height * (showChrome && config.showDate ? 0.12 : 0.07))
                     .padding(.bottom, s.height * (showChrome && hasLabel ? 0.15 : 0.07))
 
-                foregroundTexture(size: s)
+                if showBackground { foregroundTexture(size: s) }
 
                 if showChrome { chrome(size: s) }
             }
