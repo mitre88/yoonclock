@@ -48,6 +48,8 @@ struct RootView: View {
 /// choice: rotating would leave the gallery and its settings out of reach.
 struct MainSurface: View {
     @State private var isStanding = ScreenshotMode.state == "stand"
+    /// Kept here so folding or turning the device leaves Settings open.
+    @State private var showSettings = false
 
     var body: some View {
         GeometryReader { geo in
@@ -56,17 +58,27 @@ struct MainSurface: View {
                     StandModeView(fold: fold) { isStanding = false }
                         .transition(.opacity)
                 } else {
-                    GalleryView(fold: fold) { isStanding = true }
+                    GalleryView(showSettings: $showSettings, fold: fold) { isStanding = true }
                         .transition(.opacity)
                 }
             } else if geo.size.width > geo.size.height {
                 StandModeView()
                     .transition(.opacity)
             } else {
-                GalleryView()
+                GalleryView(showSettings: $showSettings)
                     .transition(.opacity)
             }
         }
         .animation(.smooth(duration: 0.35), value: isStanding)
+        .sheet(isPresented: $showSettings) {
+            SettingsView().presentationDragIndicator(.visible)
+        }
+        .onAppear {
+#if DEBUG
+            if ScreenshotMode.configuration?.presentsSettings == true {
+                showSettings = true
+            }
+#endif
+        }
     }
 }

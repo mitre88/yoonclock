@@ -24,18 +24,23 @@ struct StandModeView: View {
     var body: some View {
         @Bindable var store = store
         ZStack {
-            store.currentTheme.solidBackground.ignoresSafeArea()
+            store.currentTheme.backgroundGradient.ignoresSafeArea()
 
             if let fold, fold.isActive {
                 // Half folded, the clock stands on one side and never bends.
-                FoldSplit(fold: fold) { clock } second: { Color.clear }
+                // Only the background crosses the fold, in one piece.
+                FoldSplit(fold: fold) { clock(showBackground: false) } second: { Color.clear }
             } else {
-                clock.ignoresSafeArea()
+                clock().ignoresSafeArea()
             }
 
             // Night / manual dim veil
-            Color.black.opacity(effectiveDim).ignoresSafeArea().allowsHitTesting(false)
-                .animation(.smooth(duration: 0.6), value: effectiveDim)
+            TimelineView(.periodic(from: .startOfMinute, by: 60)) { context in
+                let dim = effectiveDim(at: context.date)
+                Color.black.opacity(dim).ignoresSafeArea()
+                    .animation(.smooth(duration: 0.6), value: dim)
+            }
+            .allowsHitTesting(false)
 
             if controlsShown { controlOverlay }
         }
@@ -52,7 +57,7 @@ struct StandModeView: View {
         .onAppear {
             setAwake(true)
             // Shows the way out once, because rotating won't do it here.
-            if onExit != nil { toggleControls() }
+            if onExit != nil { showControls() }
         }
         .onDisappear { setAwake(false) }
         .onChange(of: scenePhase) { _, phase in setAwake(phase == .active) }
@@ -60,9 +65,9 @@ struct StandModeView: View {
         .persistentSystemOverlays(.hidden)
     }
 
-    private var clock: some View {
+    private func clock(showBackground: Bool = true) -> some View {
         LiveFaceView(face: store.selectedFace, theme: store.currentTheme,
-                     config: store.config)
+                     config: store.config, showBackground: showBackground)
             .id(store.selectedFaceID)
             .transition(.opacity.combined(with: .scale(scale: 0.97)))
     }
@@ -142,10 +147,10 @@ struct StandModeView: View {
 
     // MARK: Behaviour
 
-    private var effectiveDim: Double {
+    private func effectiveDim(at date: Date) -> Double {
         var dim = store.standDim
         if store.nightAutoDim {
-            let hour = Calendar.current.component(.hour, from: Date())
+            let hour = Calendar.current.component(.hour, from: date)
             if hour >= 22 || hour < 6 { dim = max(dim, 0.55) }
         }
         return min(dim, 0.9)
@@ -153,8 +158,16 @@ struct StandModeView: View {
 
     private func toggleControls() {
         Haptics.tap()
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { controlsShown.toggle() }
-        if controlsShown { scheduleHide() }
+        if controlsShown {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { controlsShown = false }
+        } else {
+            showControls()
+        }
+    }
+
+    private func showControls() {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { controlsShown = true }
+        scheduleHide()
     }
 
     private func scheduleHide() {
