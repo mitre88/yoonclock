@@ -28,6 +28,13 @@ struct GalleryView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView().presentationDragIndicator(.visible)
         }
+        .onAppear {
+#if DEBUG
+            if ScreenshotMode.configuration?.presentsSettings == true {
+                showSettings = true
+            }
+#endif
+        }
     }
 
     // MARK: Pieces

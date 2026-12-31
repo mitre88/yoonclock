@@ -14,6 +14,14 @@ struct RootView: View {
     private enum Phase { case splash, onboarding, main }
     @State private var phase: Phase = .splash
 
+    init() {
+#if DEBUG
+        if ScreenshotMode.isEnabled {
+            _phase = State(initialValue: .main)
+        }
+#endif
+    }
+
     var body: some View {
         ZStack {
             switch phase {

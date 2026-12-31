@@ -17,7 +17,7 @@ struct LiveFaceView: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: config.showSeconds ? 1 : 30)) { context in
             ClockFaceView(face: face, theme: theme,
-                          time: ClockTime(date: context.date),
+                          time: ClockTime(date: ScreenshotMode.fixedDate ?? context.date),
                           config: config, showChrome: showChrome)
         }
         .accessibilityElement()
@@ -28,6 +28,6 @@ struct LiveFaceView: View {
     private var accessibleTime: String {
         let f = DateFormatter()
         f.timeStyle = .short
-        return f.string(from: Date())
+        return f.string(from: ScreenshotMode.fixedDate ?? Date())
     }
 }
